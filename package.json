@@ -1,0 +1,94 @@
+{
+  "name": "sleep-skills",
+  "displayName": "Sleep Skills - Developer Health Manager",
+  "description": "智能健康管理助手，帮助程序员避免久坐，保持健康编码习惯",
+  "version": "1.0.0",
+  "publisher": "acsleep",
+  "icon": "icon.png", 
+  "author": {
+    "name": "Your Name",
+    "email": "your.email@example.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ac666666666/sleep.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ac666666666/sleep/issues"
+  },
+  "homepage": "https://github.com/ac666666666/sleep#readme",
+  "keywords": [
+    "health",
+    "productivity",
+    "break",
+    "reminder",
+    "wellness",
+    "developer",
+    "coding",
+    "fatigue",
+    "rest"
+  ],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "sleepSkills.showDashboard",
+        "title": "Sleep Skills: Show Health Dashboard"
+      },
+      {
+        "command": "sleepSkills.takeBreak",
+        "title": "Sleep Skills: Take a Break"
+      },
+      {
+        "command": "sleepSkills.resetToday",
+        "title": "Sleep Skills: Reset Today's Stats"
+      }
+    ],
+    "configuration": {
+      "title": "Sleep Skills",
+      "properties": {
+        "sleepSkills.reminderInterval": {
+          "type": "number",
+          "default": 30,
+          "description": "连续工作多少分钟后提醒（分钟）"
+        },
+        "sleepSkills.strongReminderInterval": {
+          "type": "number",
+          "default": 60,
+          "description": "强提醒间隔（分钟）"
+        },
+        "sleepSkills.dailyLimit": {
+          "type": "number",
+          "default": 240,
+          "description": "每日建议编码时长上限（分钟）"
+        },
+        "sleepSkills.pomodoroMode": {
+          "type": "boolean",
+          "default": false,
+          "description": "启用番茄工作法模式（25分钟工作 / 5分钟休息）"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^18.x",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  }
+}
